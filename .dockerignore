@@ -1,0 +1,31 @@
+# Git & Python artifacts
+.git
+.gitignore
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local virtual environments
+.venv/
+venv/
+env/
+
+# Secrets & local runtime data (mount or set via Render Dashboard env vars)
+.env
+.env.*
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Docker / deployment metadata not needed inside app layer
+docker-compose.yml
+render.yaml

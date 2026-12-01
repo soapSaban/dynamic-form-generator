@@ -1,0 +1,30 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: assessment-app:latest
+    container_name: assessment-dev
+    init: true
+    restart: unless-stopped
+    ports:
+      - "8000:8000"   # FastAPI / Uvicorn
+      - "8501:8501"   # Streamlit
+      - "3000:3000"   # Frontend dev server (React / Next / Node)
+      - "5173:5173"   # Vite frontend dev server
+    volumes:
+      - .:/app
+      - hf_cache:/root/.cache/huggingface
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - PYTHONUNBUFFERED=1
+    # Keeps the container alive in the background so you can develop inside it anytime.
+    # Once your app is written, you can either run commands via `docker exec` or swap this to:
+    # command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    # command: ["streamlit", "run", "app.py", "--server.port", "8501", "--server.address", "0.0.0.0"]
+    command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+
+volumes:
+  hf_cache:

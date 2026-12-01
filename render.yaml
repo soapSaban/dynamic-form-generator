@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: dynamic-form-generator
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: SIMILARITY_THRESHOLD
+        value: "0.35"
+      - key: PORT
+        value: "8000"
+      - key: DATABASE_URL
+        value: sqlite:///./app.db

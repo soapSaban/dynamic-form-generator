@@ -1,0 +1,36 @@
+# Web API & UI
+fastapi
+uvicorn[standard]
+streamlit
+pydantic
+python-multipart
+python-dotenv
+requests
+httpx
+
+# Data & ML Core
+numpy
+pandas
+scikit-learn
+scipy
+joblib
+
+# RAG, Embeddings & Vector Search
+sentence-transformers
+faiss-cpu
+rank-bm25
+pypdf
+python-docx
+beautifulsoup4
+
+# LLM SDKs & Orchestration
+openai
+google-genai
+langchain
+langchain-community
+langchain-text-splitters
+tiktoken
+
+# Storage / DB
+sqlalchemy
+aiosqlite
